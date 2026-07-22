@@ -42,10 +42,23 @@ int main(int argc, char * argv[])
   cv::Mat img;
   Eigen::Quaterniond q;
   std::chrono::steady_clock::time_point t;
-
+code src/task_1.cpp
   while (!exiter.exit()) {
     // Your code start
+    camera.read(img, t);
+    auto armors = yolo.detect(img);
 
+    for (auto & armor : armors) {
+        cv::rectangle(img, armor.box, cv::Scalar(0, 255, 0), 2);
+
+        std::string text = auto_aim::COLORS[armor.color] + " " +
+                           auto_aim::ARMOR_NAMES[armor.name];
+
+        tools::draw_text(img, text, armor.box.tl(), cv::Scalar(0, 255, 255));
+    }
+
+    cv::imshow("task_1", img);
+    cv::waitKey(1);
 
     // Your code end
   }
