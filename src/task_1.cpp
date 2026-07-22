@@ -42,7 +42,6 @@ int main(int argc, char * argv[])
   cv::Mat img;
   Eigen::Quaterniond q;
   std::chrono::steady_clock::time_point t;
-code src/task_1.cpp
   while (!exiter.exit()) {
     // Your code start
     camera.read(img, t);
