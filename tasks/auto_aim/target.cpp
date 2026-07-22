@@ -29,7 +29,14 @@ Target::Target(
   // w: angular velocity
   // l: r2 - r1
   // h: z2 - z1
-  Eigen::VectorXd x0{{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};  //初始化预测量
+  double init_a = std::atan2(armor.xyz_in_world[1], armor.xyz_in_world[0]);
+  Eigen::VectorXd x0{
+    {armor.xyz_in_world[0], 0,           // x, vx
+     armor.xyz_in_world[1], 0,           // y, vy
+     armor.xyz_in_world[2], 0,           // z, vz
+     init_a,                 0,           // a(角度), w(角速度)
+     radius,                 0,           // r(半径), l(半径差)
+     0}};                                 // h(高度差)
   Eigen::MatrixXd P0 = P0_dig.asDiagonal();
 
   // 防止夹角求和出现异常值
@@ -73,9 +80,8 @@ void Target::predict(double dt)
   double v1, v2;
 
   // TODO: 根据实际情况，调整v1与v2
-  v1 = 1;  // 加速度方差
-  v2 = 1;  // 角加速度方差
-
+  v1 = 0.5;  // 加速度方差
+  v2 = 2.0;  // 角加速度方差
   auto a = dt * dt * dt * dt / 4;
   auto b = dt * dt * dt / 2;
   auto c = dt * dt;
